@@ -339,6 +339,40 @@ pre {
   tab-size: 2;
 }
 
+.code-preview {
+  color: #d9e1ec;
+}
+
+.syntax-comment {
+  color: #8091a7;
+  font-style: italic;
+}
+
+.syntax-directive {
+  color: #f5c26b;
+}
+
+.syntax-keyword {
+  color: #77bdfb;
+  font-weight: 650;
+}
+
+.syntax-number {
+  color: #e8b4f8;
+}
+
+.syntax-operator {
+  color: #9fb1c7;
+}
+
+.syntax-string {
+  color: #a6d87a;
+}
+
+.syntax-type {
+  color: #62d6c8;
+}
+
 code {
   font-family:
     "SFMono-Regular", Consolas, "Liberation Mono", Menlo, ui-monospace, monospace;
