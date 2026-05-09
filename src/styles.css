@@ -1,0 +1,377 @@
+:root {
+  color: #202124;
+  background: #f6f7f9;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-bar {
+  min-height: 82px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #d9dde5;
+  background: #ffffff;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 720;
+}
+
+.top-bar p {
+  margin: 6px 0 0;
+  color: #667085;
+  font-size: 14px;
+}
+
+.reset-button,
+.icon-button {
+  border: 1px solid #cfd5df;
+  background: #ffffff;
+  color: #202124;
+  min-height: 36px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.reset-button {
+  padding: 0 13px;
+  white-space: nowrap;
+}
+
+.icon-button {
+  width: 36px;
+  padding: 0;
+}
+
+.reset-button:hover,
+.icon-button:hover {
+  background: #f0f3f7;
+}
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+}
+
+.option-panel {
+  min-height: 0;
+  overflow: auto;
+  border-right: 1px solid #d9dde5;
+  background: #ffffff;
+}
+
+.panel-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 58px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eceff3;
+  background: #ffffff;
+}
+
+.panel-header h2,
+.preview-header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.panel-header span {
+  min-width: 28px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf2f8;
+  color: #40546d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.option-groups {
+  padding: 14px 16px 26px;
+}
+
+.option-group + .option-group {
+  margin-top: 22px;
+}
+
+.option-group h3 {
+  margin: 0 0 10px;
+  color: #4f5f72;
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 760;
+}
+
+.option-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 150px);
+  gap: 8px 12px;
+  padding: 12px 0;
+  border-top: 1px solid #eef1f5;
+}
+
+.option-label {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.option-label label {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.option-label small {
+  color: #7a8797;
+  font-size: 12px;
+}
+
+.option-description {
+  grid-column: 1 / -1;
+  color: #667085;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.option-meta {
+  grid-column: 1 / -1;
+  color: #7a8797;
+  font-size: 11px;
+}
+
+.option-control select,
+.option-control input[type="number"] {
+  min-width: 0;
+  width: 100%;
+  height: 34px;
+  border: 1px solid #cfd5df;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #202124;
+  padding: 0 9px;
+}
+
+.option-control input[type="checkbox"] {
+  justify-self: end;
+  width: 20px;
+  height: 20px;
+  accent-color: #1167b1;
+}
+
+.nested-options {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  padding: 8px 0 0 12px;
+  border-left: 2px solid #e4e9f0;
+}
+
+.nested-options .option-control {
+  grid-template-columns: minmax(0, 1fr) minmax(112px, 142px);
+  padding: 8px 0;
+}
+
+.list-summary {
+  justify-self: end;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid #d9dde5;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  color: #40546d;
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.preview-grid {
+  min-width: 0;
+  min-height: 0;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(280px, 1fr) minmax(240px, 0.86fr);
+  gap: 16px;
+}
+
+.preview-pane {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #d9dde5;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.yaml-pane {
+  grid-column: 1 / -1;
+}
+
+.preview-header {
+  height: 50px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #eceff3;
+}
+
+.button-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.preview-meta {
+  min-width: 0;
+  color: #667085;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.segmented-control {
+  height: 34px;
+  padding: 3px;
+  border: 1px solid #cfd5df;
+  border-radius: 7px;
+  display: inline-flex;
+  background: #f8fafc;
+}
+
+.segmented-control button {
+  min-width: 68px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #40546d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.segmented-control button.active {
+  background: #ffffff;
+  color: #202124;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 14%);
+}
+
+pre {
+  margin: 0;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+  background: #10151d;
+  color: #d9e1ec;
+  font-size: 13px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+code {
+  font-family:
+    "SFMono-Regular", Consolas, "Liberation Mono", Menlo, ui-monospace, monospace;
+}
+
+@media (max-width: 980px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .option-panel {
+    max-height: 52vh;
+    border-right: 0;
+    border-bottom: 1px solid #d9dde5;
+  }
+
+  .preview-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, minmax(260px, auto));
+  }
+
+  .yaml-pane {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .top-bar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .top-bar h1 {
+    font-size: 20px;
+  }
+
+  .reset-button {
+    width: 100%;
+  }
+
+  .option-control {
+    grid-template-columns: 1fr;
+  }
+
+  .option-description {
+    grid-column: auto;
+  }
+
+  .preview-grid {
+    padding: 12px;
+    gap: 12px;
+  }
+}
