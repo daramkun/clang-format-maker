@@ -43,15 +43,15 @@ export const uiText: Record<
     deprecated: (version) => `Deprecated in clang-format ${version}`,
   },
   ko: {
-    tagline: "타입이 지정된 .clang-format 파일을 만들고 포매팅 변화를 확인합니다.",
+    tagline: ".clang-format 파일을 만들고 설정에 따른 포매팅 변화를 확인합니다.",
     reset: "초기화",
     options: "옵션",
     languageControlLabel: "표시 언어",
     sampleInput: "샘플 입력",
     formattingPreview: "포매팅 미리보기",
-    fallbackPrefix: "경량 미리보기",
+    fallbackPrefix: "간이 미리보기",
     yamlModeLabel: "YAML 출력 모드",
-    compact: "간단히",
+    compact: "변경분",
     full: "전체",
     copyYaml: "YAML 복사",
     downloadYaml: ".clang-format 다운로드",
@@ -105,198 +105,79 @@ export const localizedCategoryLabels: Record<DisplayLanguage, Record<OptionCateg
   },
 };
 
-const wordTranslations: Record<string, string> = {
-  access: "접근",
-  across: "가로질러",
-  after: "뒤",
-  align: "정렬",
-  alignment: "정렬",
-  all: "모든",
-  allow: "허용",
-  always: "항상",
-  array: "배열",
-  arrays: "배열",
-  assignment: "대입",
-  assignments: "대입",
-  attribute: "속성",
-  before: "앞",
-  bin: "bin",
-  binary: "이진",
-  bit: "비트",
-  block: "블록",
-  body: "본문",
-  boolean: "불리언",
-  brace: "중괄호",
-  braces: "중괄호",
-  bracket: "괄호",
-  brackets: "괄호",
-  break: "줄바꿈",
-  breaks: "줄바꿈",
-  case: "case",
-  cast: "캐스트",
-  char: "문자",
-  class: "클래스",
-  classes: "클래스",
-  clause: "절",
-  colon: "콜론",
-  columns: "열",
-  comma: "쉼표",
-  comment: "주석",
-  comments: "주석",
-  compact: "압축",
-  compound: "복합",
-  constructor: "생성자",
-  constructors: "생성자",
-  container: "컨테이너",
-  continuation: "연속",
-  control: "제어",
-  cpp: "C++",
-  crlf: "CRLF",
-  custom: "사용자 지정",
-  declaration: "선언",
-  declarations: "선언",
-  define: "define",
-  definitions: "정의",
-  delimiter: "구분자",
-  disable: "비활성화",
-  empty: "빈",
-  enabled: "활성화",
-  end: "끝",
-  expression: "표현식",
-  expressions: "표현식",
-  extern: "extern",
-  false: "false",
-  field: "필드",
-  fields: "필드",
-  file: "파일",
-  for: "for",
-  format: "포맷",
-  function: "함수",
-  functions: "함수",
-  include: "include",
-  includes: "include",
-  indent: "들여쓰기",
-  indentation: "들여쓰기",
-  initialize: "초기화",
-  initializer: "초기화",
-  integer: "정수",
-  java: "Java",
-  javascript: "JavaScript",
-  json: "JSON",
-  keep: "유지",
-  label: "레이블",
-  language: "언어",
-  left: "왼쪽",
-  length: "길이",
-  line: "줄",
-  lines: "줄",
-  literal: "리터럴",
-  literals: "리터럴",
-  macro: "매크로",
-  macros: "매크로",
-  maximum: "최대",
-  minimum: "최소",
-  modifier: "지정자",
-  namespace: "네임스페이스",
-  names: "이름",
-  none: "없음",
-  non: "비",
-  obj: "ObjC",
-  objc: "ObjC",
-  open: "여는",
-  operator: "연산자",
-  operators: "연산자",
-  option: "옵션",
-  options: "옵션",
-  pad: "패딩",
-  parameter: "매개변수",
-  parameters: "매개변수",
-  paren: "소괄호",
-  parens: "소괄호",
-  parentheses: "소괄호",
-  pointer: "포인터",
-  pointers: "포인터",
-  qualifier: "한정자",
-  qualifiers: "한정자",
-  raw: "raw",
-  reference: "참조",
-  references: "참조",
-  remove: "제거",
-  requires: "requires",
-  return: "return",
-  right: "오른쪽",
-  short: "짧은",
-  single: "단일",
-  sort: "정렬",
-  space: "공백",
-  spaces: "공백",
-  standard: "표준",
-  statement: "문",
-  statements: "문",
-  string: "문자열",
-  strings: "문자열",
-  struct: "구조체",
-  tab: "탭",
-  table: "테이블",
-  template: "템플릿",
-  templates: "템플릿",
-  trailing: "후행",
-  true: "true",
-  type: "타입",
-  types: "타입",
-  typename: "typename",
-  use: "사용",
-  using: "using",
-  value: "값",
-  values: "값",
-  variable: "변수",
-  variables: "변수",
-  verilog: "Verilog",
-  whitespace: "공백 문자",
-  width: "너비",
-  wrap: "감싸기",
+const koreanOptionDescriptions: Record<string, string> = {
+  BasedOnStyle: "기본으로 삼을 clang-format 스타일입니다. 여기서 선택한 스타일 위에 다른 옵션 값이 덮어써집니다.",
+  Language: "이 설정이 대상으로 하는 언어입니다. C++, JavaScript, Java 같은 언어별 규칙에 영향을 줍니다.",
+  AccessModifierOffset: "public, protected, private 같은 접근 지정자를 주변 코드보다 얼마나 들여쓰거나 내어쓸지 정합니다.",
+  AlignAfterOpenBracket: "여는 괄호 뒤에서 줄이 나뉠 때 인자나 요소를 괄호 기준으로 맞출지 정합니다.",
+  AlignArrayOfStructures: "구조체 배열 초기화 목록의 필드를 열처럼 맞춰 보여줄지 정합니다.",
+  AlignConsecutiveAssignments: "연속된 대입문의 등호 위치를 세로로 맞출지 정합니다.",
+  AlignConsecutiveBitFields: "연속된 비트필드 선언의 콜론 위치를 세로로 맞출지 정합니다.",
+  AlignConsecutiveDeclarations: "연속된 변수나 함수 선언을 세로로 맞출지 정합니다.",
+  AlignConsecutiveMacros: "연속된 매크로 정의의 값을 세로로 맞출지 정합니다.",
+  AlignTrailingComments: "코드 뒤에 붙은 줄 끝 주석을 주변 줄과 맞출지 정합니다.",
+  AllowShortBlocksOnASingleLine: "짧은 블록을 한 줄로 유지할 수 있는지 정합니다.",
+  AllowShortCaseLabelsOnASingleLine: "짧은 switch case 라벨과 본문을 한 줄에 둘 수 있는지 정합니다.",
+  AllowShortEnumsOnASingleLine: "짧은 enum 선언을 한 줄로 유지할 수 있는지 정합니다.",
+  AllowShortFunctionsOnASingleLine: "짧은 함수 정의를 한 줄로 유지할 수 있는지 정합니다.",
+  AllowShortIfStatementsOnASingleLine: "짧은 if 문을 한 줄로 유지할 수 있는지 정합니다.",
+  AllowShortLambdasOnASingleLine: "짧은 람다식을 한 줄로 유지할 수 있는지 정합니다.",
+  AllowShortLoopsOnASingleLine: "짧은 반복문을 한 줄로 유지할 수 있는지 정합니다.",
+  BinPackArguments: "함수 호출 인자를 가능한 한 한 줄에 많이 배치할지 정합니다.",
+  BinPackParameters: "함수 선언의 매개변수를 가능한 한 한 줄에 많이 배치할지 정합니다.",
+  BreakBeforeBinaryOperators: "긴 식을 줄바꿈할 때 이항 연산자를 줄 앞에 둘지, 줄 끝에 둘지 정합니다.",
+  BreakBeforeBraces: "함수, 클래스, 네임스페이스 등의 여는 중괄호를 어디에 둘지 정합니다.",
+  BreakBeforeTernaryOperators: "삼항 연산자를 줄바꿈할 때 물음표와 콜론의 위치를 정합니다.",
+  ColumnLimit: "한 줄의 최대 길이입니다. 0이면 줄 길이 제한을 거의 적용하지 않습니다.",
+  CompactNamespaces: "중첩 네임스페이스를 한 줄에 붙여 쓸 수 있는지 정합니다.",
+  ConstructorInitializerIndentWidth: "생성자 초기화 목록이 줄바꿈될 때 사용할 들여쓰기 폭입니다.",
+  ContinuationIndentWidth: "긴 표현식, 함수 호출, 초기화 목록이 다음 줄로 이어질 때 사용할 들여쓰기 폭입니다.",
+  DerivePointerAlignment: "파일의 기존 코드를 보고 포인터/참조 정렬 방식을 추정할지 정합니다.",
+  FixNamespaceComments: "네임스페이스 닫는 중괄호 뒤의 주석을 추가하거나 고칠지 정합니다.",
+  IndentCaseLabels: "switch 문 안의 case 라벨을 switch 본문보다 들여쓸지 정합니다.",
+  IndentWidth: "일반 들여쓰기 한 단계의 폭입니다.",
+  NamespaceIndentation: "네임스페이스 내부 코드를 들여쓸지 정합니다.",
+  PointerAlignment: "포인터 별표(*)를 타입 쪽, 변수명 쪽, 또는 가운데 어디에 붙일지 정합니다.",
+  ReferenceAlignment: "참조 기호(&)를 타입 쪽, 변수명 쪽, 또는 포인터 설정을 따라 배치할지 정합니다.",
+  SortIncludes: "include 문을 정렬할지, 정렬한다면 어떤 기준을 사용할지 정합니다.",
+  SpaceBeforeAssignmentOperators: "대입 연산자 앞뒤 공백을 둘지 정합니다.",
+  SpaceBeforeParens: "if, for, 함수 호출 같은 괄호 앞에 공백을 넣는 규칙입니다.",
+  SpacesBeforeTrailingComments: "코드 뒤에 붙는 줄 끝 주석 앞에 둘 공백 개수입니다.",
+  SpacesInParens: "소괄호 안쪽에 공백을 넣을지 정합니다.",
+  Standard: "C++ 코드를 해석할 때 사용할 언어 표준입니다.",
+  TabWidth: "탭 문자 하나가 차지하는 표시 폭입니다.",
+  UseTab: "들여쓰기와 정렬에 탭 문자를 사용할지 정합니다.",
 };
 
-const splitTitleWords = (label: string) =>
-  label
-    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
-    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
-    .split(/[\s_-]+/)
-    .filter(Boolean);
-
-export const translateOptionLabel = (label: string, language: DisplayLanguage) => {
-  if (language === "en") {
-    return label;
-  }
-
-  return splitTitleWords(label)
-    .map((word) => wordTranslations[word.toLowerCase()] ?? word)
-    .join(" ");
-};
+export const translateOptionLabel = (label: string) => label;
 
 const translateDescription = (option: FormatOption) => {
   const description = option.description;
-  const label = translateOptionLabel(option.label, "ko");
+  const label = option.label;
+
+  if (koreanOptionDescriptions[option.key]) {
+    return koreanOptionDescriptions[option.key];
+  }
 
   const nestedSetting = description.match(/^(.+) setting for (.+)\.$/);
   if (nestedSetting) {
-    return `${translateOptionLabel(nestedSetting[1], "ko")} 설정입니다.`;
+    return `${nestedSetting[2]} 안의 ${nestedSetting[1]} 세부 설정입니다.`;
   }
 
   if (description.startsWith("If `true`,")) {
-    return `켜면 ${label} 동작을 적용합니다.`;
+    return `true이면 ${label} 동작을 켭니다.`;
   }
 
   if (description.startsWith("If `false`,")) {
-    return `끄면 ${label} 동작을 적용하지 않습니다.`;
+    return `false이면 ${label} 동작을 끕니다.`;
   }
 
   if (description.startsWith("This option is deprecated")) {
-    return `폐기된 옵션입니다. 호환이 필요할 때만 사용하세요.`;
+    return "폐기된 옵션입니다. 기존 설정과의 호환이 필요할 때만 사용하세요.";
   }
 
   if (description.startsWith("The number of")) {
-    return `${label}에 사용할 개수를 지정합니다.`;
+    return `${label}에 사용할 숫자 값을 지정합니다.`;
   }
 
   if (description.startsWith("The style") || description.startsWith("Style of")) {
@@ -312,13 +193,13 @@ const translateDescription = (option: FormatOption) => {
   }
 
   if (description.startsWith("A vector of")) {
-    return `${label} 목록을 지정합니다.`;
+    return `${label}에 사용할 항목 목록을 지정합니다.`;
   }
 
-  return `${label} 옵션입니다.`;
+  return `clang-format의 ${label} 옵션입니다. 생성되는 YAML 키는 ${option.key}입니다.`;
 };
 
 export const getOptionDisplay = (option: FormatOption, language: DisplayLanguage) => ({
-  label: translateOptionLabel(option.label, language),
+  label: translateOptionLabel(option.label),
   description: language === "en" ? option.description : translateDescription(option),
 });
