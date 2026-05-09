@@ -20,6 +20,7 @@ export const App = () => {
   const [config, setConfig] = useState<FormatConfig>(() => createDefaultConfig());
   const [yamlMode, setYamlMode] = useState<YamlOutputMode>("compact");
   const [language, setLanguage] = useState<DisplayLanguage>(() => getInitialLanguage());
+  const [sampleCode, setSampleCode] = useState(() => getRawSampleCode());
   const [previewCode, setPreviewCode] = useState(() => getRawSampleCode());
   const [previewEngine, setPreviewEngine] = useState<FormatterEngine>("lightweight-preview");
   const [previewError, setPreviewError] = useState<string | undefined>();
@@ -31,7 +32,6 @@ export const App = () => {
     () => buildClangFormatYaml(config, "full", { includeUnsupported: false }),
     [config],
   );
-  const sampleCode = getRawSampleCode();
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -84,6 +84,10 @@ export const App = () => {
     setConfig(createDefaultConfig());
   };
 
+  const resetSampleCode = () => {
+    setSampleCode(getRawSampleCode());
+  };
+
   const copyYaml = async () => {
     await navigator.clipboard.writeText(yaml);
     setCopied(true);
@@ -123,7 +127,14 @@ export const App = () => {
         <OptionPanel config={config} language={language} onChange={updateConfig} />
 
         <section className="preview-grid">
-          <CodePreview title={text.sampleInput} code={sampleCode} />
+          <CodePreview
+            title={text.sampleInput}
+            code={sampleCode}
+            editable
+            resetLabel={text.resetSample}
+            onChange={setSampleCode}
+            onReset={resetSampleCode}
+          />
           <CodePreview
             title={text.formattingPreview}
             code={previewCode}

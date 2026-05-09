@@ -14,7 +14,7 @@ const ensureClangFormat = () => {
 };
 
 const fallbackResult = (request: FormatRequest, error?: unknown): FormatResult => ({
-  code: buildPreviewCode(request.config),
+  code: request.source || buildPreviewCode(request.config),
   engine: "lightweight-preview",
   error: error instanceof Error ? error.message : String(error ?? "Unknown formatter error"),
 });

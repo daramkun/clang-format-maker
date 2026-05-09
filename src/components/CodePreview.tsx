@@ -2,6 +2,10 @@ interface CodePreviewProps {
   title: string;
   code: string;
   meta?: string;
+  editable?: boolean;
+  resetLabel?: string;
+  onChange?: (code: string) => void;
+  onReset?: () => void;
 }
 
 type HighlightToken =
@@ -199,24 +203,48 @@ const highlightCpp = (source: string): CodePart[] => {
   return parts;
 };
 
-export const CodePreview = ({ title, code, meta }: CodePreviewProps) => (
+export const CodePreview = ({
+  title,
+  code,
+  meta,
+  editable = false,
+  resetLabel,
+  onChange,
+  onReset,
+}: CodePreviewProps) => (
   <section className="preview-pane">
     <div className="preview-header">
       <h2>{title}</h2>
-      {meta && <span className="preview-meta">{meta}</span>}
-    </div>
-    <pre className="code-preview">
-      <code>
-        {highlightCpp(code).map((part, index) =>
-          part.token ? (
-            <span key={`${part.token}-${index}`} className={`syntax-${part.token}`}>
-              {part.text}
-            </span>
-          ) : (
-            part.text
-          ),
+      <div className="preview-actions">
+        {meta && <span className="preview-meta">{meta}</span>}
+        {editable && onReset && resetLabel && (
+          <button type="button" className="text-button" onClick={onReset}>
+            {resetLabel}
+          </button>
         )}
-      </code>
-    </pre>
+      </div>
+    </div>
+    {editable ? (
+      <textarea
+        className="code-editor"
+        value={code}
+        spellCheck={false}
+        onChange={(event) => onChange?.(event.target.value)}
+      />
+    ) : (
+      <pre className="code-preview">
+        <code>
+          {highlightCpp(code).map((part, index) =>
+            part.token ? (
+              <span key={`${part.token}-${index}`} className={`syntax-${part.token}`}>
+                {part.text}
+              </span>
+            ) : (
+              part.text
+            ),
+          )}
+        </code>
+      </pre>
+    )}
   </section>
 );

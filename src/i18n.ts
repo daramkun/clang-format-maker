@@ -15,6 +15,7 @@ export const uiText: Record<
     options: string;
     languageControlLabel: string;
     sampleInput: string;
+    resetSample: string;
     formattingPreview: string;
     fallbackPrefix: string;
     yamlModeLabel: string;
@@ -32,6 +33,7 @@ export const uiText: Record<
     options: "Options",
     languageControlLabel: "Display language",
     sampleInput: "Sample input",
+    resetSample: "Reset sample",
     formattingPreview: "Formatting preview",
     fallbackPrefix: "lightweight fallback",
     yamlModeLabel: "YAML output mode",
@@ -48,6 +50,7 @@ export const uiText: Record<
     options: "옵션",
     languageControlLabel: "표시 언어",
     sampleInput: "샘플 입력",
+    resetSample: "샘플 초기화",
     formattingPreview: "포매팅 미리보기",
     fallbackPrefix: "간이 미리보기",
     yamlModeLabel: "YAML 출력 모드",
