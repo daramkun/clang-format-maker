@@ -11,10 +11,16 @@
   box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+  height: 100%;
+}
+
 body {
   margin: 0;
   min-width: 320px;
-  min-height: 100vh;
+  overflow: hidden;
 }
 
 button,
@@ -28,9 +34,11 @@ button {
 }
 
 .app-shell {
-  min-height: 100vh;
+  height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .top-bar {
@@ -90,6 +98,7 @@ button {
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+  overflow: hidden;
 }
 
 .option-panel {
@@ -236,6 +245,7 @@ button {
 .preview-grid {
   min-width: 0;
   min-height: 0;
+  overflow: hidden;
   padding: 18px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -327,8 +337,19 @@ code {
 }
 
 @media (max-width: 980px) {
+  body {
+    overflow: auto;
+  }
+
+  .app-shell {
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+  }
+
   .workspace {
     grid-template-columns: 1fr;
+    overflow: visible;
   }
 
   .option-panel {
