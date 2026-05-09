@@ -1,15 +1,19 @@
 import { useEffect, useState } from "react";
 import { FormatOption, OptionObjectValue, OptionValue } from "../data/options";
+import { DisplayLanguage, getOptionDisplay, uiText } from "../i18n";
 
 interface OptionControlProps {
   option: FormatOption;
   value: OptionValue;
+  language: DisplayLanguage;
   onChange: (key: string, value: OptionValue) => void;
 }
 
-export const OptionControl = ({ option, value, onChange }: OptionControlProps) => {
+export const OptionControl = ({ option, value, language, onChange }: OptionControlProps) => {
   const id = `option-${option.key}`;
   const [listText, setListText] = useState("");
+  const display = getOptionDisplay(option, language);
+  const text = uiText[language];
 
   useEffect(() => {
     if (option.kind === "list") {
@@ -49,7 +53,7 @@ export const OptionControl = ({ option, value, onChange }: OptionControlProps) =
   return (
     <div className="option-control">
       <span className="option-label">
-        <label htmlFor={id}>{option.label}</label>
+        <label htmlFor={id}>{display.label}</label>
         <small>{option.key}</small>
       </span>
 
@@ -110,6 +114,7 @@ export const OptionControl = ({ option, value, onChange }: OptionControlProps) =
                 key={field.key}
                 option={{ ...field, category: option.category }}
                 value={nestedValue}
+                language={language}
                 onChange={(_, nextValue) => updateNested(field.key, nextValue)}
               />
             );
@@ -127,11 +132,9 @@ export const OptionControl = ({ option, value, onChange }: OptionControlProps) =
         />
       )}
 
-      <span className="option-description">{option.description}</span>
-      {option.since && <span className="option-meta">Since clang-format {option.since}</span>}
-      {option.deprecated && (
-        <span className="option-meta">Deprecated in clang-format {option.deprecated}</span>
-      )}
+      <span className="option-description">{display.description}</span>
+      {option.since && <span className="option-meta">{text.since(option.since)}</span>}
+      {option.deprecated && <span className="option-meta">{text.deprecated(option.deprecated)}</span>}
     </div>
   );
 };

@@ -1,21 +1,22 @@
 import {
-  categoryLabels,
   FormatConfig,
   formatOptions,
   optionCategories,
   OptionValue,
 } from "../data/options";
+import { DisplayLanguage, localizedCategoryLabels, uiText } from "../i18n";
 import { OptionControl } from "./OptionControl";
 
 interface OptionPanelProps {
   config: FormatConfig;
+  language: DisplayLanguage;
   onChange: (key: string, value: OptionValue) => void;
 }
 
-export const OptionPanel = ({ config, onChange }: OptionPanelProps) => (
+export const OptionPanel = ({ config, language, onChange }: OptionPanelProps) => (
   <aside className="option-panel">
     <div className="panel-header">
-      <h2>Options</h2>
+      <h2>{uiText[language].options}</h2>
       <span>{formatOptions.length}</span>
     </div>
 
@@ -25,12 +26,13 @@ export const OptionPanel = ({ config, onChange }: OptionPanelProps) => (
 
         return (
           <section className="option-group" key={category}>
-            <h3>{categoryLabels[category]}</h3>
+            <h3>{localizedCategoryLabels[language][category]}</h3>
             {options.map((option) => (
               <OptionControl
                 key={option.key}
                 option={option}
                 value={config[option.key]}
+                language={language}
                 onChange={onChange}
               />
             ))}

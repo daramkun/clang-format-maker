@@ -1,22 +1,30 @@
-import { RotateCcw } from "lucide-react";
+import { Languages, RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { CodePreview } from "../components/CodePreview";
 import { OptionPanel } from "../components/OptionPanel";
 import { YamlPreview } from "../components/YamlPreview";
 import { createDefaultConfig, FormatConfig, OptionValue } from "../data/options";
+import { DisplayLanguage, languageLabels, uiText } from "../i18n";
 import { downloadTextFile } from "../lib/download";
 import { FormatterEngine } from "../lib/formatter";
 import { formatCode } from "../lib/formatterWorkerClient";
 import { getRawSampleCode } from "../lib/previewFormatter";
 import { buildClangFormatYaml, YamlOutputMode } from "../lib/yaml";
 
+const getInitialLanguage = (): DisplayLanguage => {
+  const stored = window.localStorage.getItem("display-language");
+  return stored === "ko" || stored === "en" ? stored : "en";
+};
+
 export const App = () => {
   const [config, setConfig] = useState<FormatConfig>(() => createDefaultConfig());
   const [yamlMode, setYamlMode] = useState<YamlOutputMode>("compact");
+  const [language, setLanguage] = useState<DisplayLanguage>(() => getInitialLanguage());
   const [previewCode, setPreviewCode] = useState(() => getRawSampleCode());
   const [previewEngine, setPreviewEngine] = useState<FormatterEngine>("lightweight-preview");
   const [previewError, setPreviewError] = useState<string | undefined>();
   const [copied, setCopied] = useState(false);
+  const text = uiText[language];
 
   const yaml = useMemo(() => buildClangFormatYaml(config, yamlMode), [config, yamlMode]);
   const formatterYaml = useMemo(
@@ -24,6 +32,11 @@ export const App = () => {
     [config],
   );
   const sampleCode = getRawSampleCode();
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    window.localStorage.setItem("display-language", language);
+  }, [language]);
 
   useEffect(() => {
     let cancelled = false;
@@ -81,31 +94,49 @@ export const App = () => {
       <header className="top-bar">
         <div>
           <h1>clang-format maker</h1>
-          <p>Generate a typed .clang-format file and inspect the formatting impact.</p>
+          <p>{text.tagline}</p>
         </div>
-        <button type="button" className="reset-button" onClick={resetConfig}>
-          <RotateCcw size={16} />
-          Reset
-        </button>
+        <div className="top-actions">
+          <div className="language-switcher">
+            <Languages size={16} aria-hidden="true" />
+            <div className="segmented-control" aria-label={text.languageControlLabel}>
+              {(["en", "ko"] as DisplayLanguage[]).map((displayLanguage) => (
+                <button
+                  key={displayLanguage}
+                  type="button"
+                  className={language === displayLanguage ? "active" : ""}
+                  onClick={() => setLanguage(displayLanguage)}
+                >
+                  {languageLabels[displayLanguage]}
+                </button>
+              ))}
+            </div>
+          </div>
+          <button type="button" className="reset-button" onClick={resetConfig}>
+            <RotateCcw size={16} />
+            {text.reset}
+          </button>
+        </div>
       </header>
 
       <div className="workspace">
-        <OptionPanel config={config} onChange={updateConfig} />
+        <OptionPanel config={config} language={language} onChange={updateConfig} />
 
         <section className="preview-grid">
-          <CodePreview title="Sample input" code={sampleCode} />
+          <CodePreview title={text.sampleInput} code={sampleCode} />
           <CodePreview
-            title="Formatting preview"
+            title={text.formattingPreview}
             code={previewCode}
             meta={
               previewEngine === "clang-format-wasm"
                 ? "clang-format WASM"
-                : `lightweight fallback${previewError ? `: ${previewError}` : ""}`
+                : `${text.fallbackPrefix}${previewError ? `: ${previewError}` : ""}`
             }
           />
           <YamlPreview
             yaml={yaml}
             mode={yamlMode}
+            language={language}
             copied={copied}
             onModeChange={(mode) => {
               setCopied(false);

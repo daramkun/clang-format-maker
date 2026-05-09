@@ -83,6 +83,17 @@ button {
   white-space: nowrap;
 }
 
+.top-actions,
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.language-switcher {
+  color: #4f5f72;
+}
+
 .icon-button {
   width: 36px;
   padding: 0;
@@ -419,6 +430,24 @@ code {
 
   .top-bar h1 {
     font-size: 20px;
+  }
+
+  .top-actions {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .language-switcher {
+    justify-content: space-between;
+  }
+
+  .language-switcher .segmented-control {
+    flex: 1;
+  }
+
+  .language-switcher .segmented-control button {
+    flex: 1;
   }
 
   .reset-button {
