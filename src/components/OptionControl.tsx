@@ -18,6 +18,7 @@ interface OptionControlProps {
 
 export const OptionControl = ({ option, value, language, onChange, docsKey = option.key }: OptionControlProps) => {
   const id = `option-${option.key}`;
+  const choiceListId = `${id}-choices`;
   const [listText, setListText] = useState("");
   const display = getOptionDisplay(option, language);
   const text = uiText[language];
@@ -77,7 +78,24 @@ export const OptionControl = ({ option, value, language, onChange, docsKey = opt
         <small>{option.key}</small>
       </span>
 
-      {option.kind === "select" && (
+      {option.kind === "select" && option.allowCustomValue && (
+        <>
+          <input
+            id={id}
+            type="text"
+            list={choiceListId}
+            value={typeof value === "string" ? value : String(value)}
+            onChange={(event) => onChange(option.key, event.target.value)}
+          />
+          <datalist id={choiceListId}>
+            {option.choices?.map((choice) => (
+              <option key={choice} value={choice} />
+            ))}
+          </datalist>
+        </>
+      )}
+
+      {option.kind === "select" && !option.allowCustomValue && (
         <select
           id={id}
           value={String(value)}
@@ -113,12 +131,22 @@ export const OptionControl = ({ option, value, language, onChange, docsKey = opt
       )}
 
       {option.kind === "text" && (
-        <input
-          id={id}
-          type="text"
-          value={typeof value === "string" ? value : String(value)}
-          onChange={(event) => onChange(option.key, event.target.value)}
-        />
+        <>
+          <input
+            id={id}
+            type="text"
+            list={option.choices?.length ? choiceListId : undefined}
+            value={typeof value === "string" ? value : String(value)}
+            onChange={(event) => onChange(option.key, event.target.value)}
+          />
+          {option.choices?.length ? (
+            <datalist id={choiceListId}>
+              {option.choices.map((choice) => (
+                <option key={choice} value={choice} />
+              ))}
+            </datalist>
+          ) : null}
+        </>
       )}
 
       {option.kind === "nested" && (

@@ -48,6 +48,7 @@ export interface FormatOption {
   defaultValue: OptionValue;
   description: string;
   choices?: string[];
+  allowCustomValue?: boolean;
   fields?: FormatOptionField[];
   min?: number;
   max?: number;
@@ -123,7 +124,8 @@ export const formatOptions: FormatOption[] = [
       "Microsoft",
       "GNU",
       "InheritParentConfig"
-    ]
+    ],
+    "allowCustomValue": true
   },
   {
     "key": "Language",
@@ -174,7 +176,8 @@ export const formatOptions: FormatOption[] = [
     "description": "If not `None`, when using initialization for an array of structs aligns the fields into columns.",
     "choices": [
       "None",
-      "Left"
+      "Left",
+      "Right"
     ],
     "since": "13"
   },
@@ -713,6 +716,12 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Right",
     "description": "Options for aligning backslashes in escaped newlines.",
+    "choices": [
+      "DontAlign",
+      "Left",
+      "Right",
+      "LeftWithLastLine"
+    ],
     "since": "5"
   },
   {
@@ -724,6 +733,7 @@ export const formatOptions: FormatOption[] = [
     "description": "If `true`, horizontally align operands of binary and ternary expressions.",
     "choices": [
       "Align",
+      "AlignAfterOperator",
       "DontAlign"
     ],
     "since": "3.5"
@@ -752,7 +762,12 @@ export const formatOptions: FormatOption[] = [
         "label": "Kind",
         "kind": "text",
         "defaultValue": "Always",
-        "description": "Kind setting for AlignTrailingComments."
+        "description": "Kind setting for AlignTrailingComments.",
+        "choices": [
+          "Leave",
+          "Always",
+          "Never"
+        ]
       },
       {
         "key": "OverEmptyLines",
@@ -800,6 +815,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Never",
     "description": "Controls if there could be a line break before a `noexcept` specifier.",
+    "choices": [
+      "Never",
+      "OnlyWithParen",
+      "Always"
+    ],
     "since": "18"
   },
   {
@@ -818,6 +838,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Never",
     "description": "Dependent on the value, `while (true) { continue; }` can be put on a single line.",
+    "choices": [
+      "Never",
+      "Empty",
+      "Always"
+    ],
     "since": "3.5"
   },
   {
@@ -863,6 +888,13 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "All",
     "description": "Dependent on the value, `int f() { return 0; }` can be put on a single line.",
+    "choices": [
+      "None",
+      "InlineOnly",
+      "Empty",
+      "Inline",
+      "All"
+    ],
     "since": "3.5"
   },
   {
@@ -872,6 +904,12 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Never",
     "description": "Dependent on the value, `if (a) return;` can be put on a single line.",
+    "choices": [
+      "Never",
+      "WithoutElse",
+      "OnlyFirstIf",
+      "AllIfsAndElse"
+    ],
     "since": "3.3"
   },
   {
@@ -882,8 +920,10 @@ export const formatOptions: FormatOption[] = [
     "defaultValue": "All",
     "description": "Dependent on the value, `auto lambda []() { return 0; }` can be put on a single line.",
     "choices": [
-      "All",
-      "None"
+      "None",
+      "Empty",
+      "Inline",
+      "All"
     ],
     "since": "9"
   },
@@ -1016,6 +1056,12 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Both",
     "description": "The BitFieldColonSpacingStyle to use for bitfields.",
+    "choices": [
+      "Both",
+      "None",
+      "Before",
+      "After"
+    ],
     "since": "12"
   },
   {
@@ -1064,7 +1110,12 @@ export const formatOptions: FormatOption[] = [
         "label": "After Control Statement",
         "kind": "text",
         "defaultValue": "Never",
-        "description": "AfterControlStatement setting for BraceWrapping."
+        "description": "AfterControlStatement setting for BraceWrapping.",
+        "choices": [
+          "Never",
+          "MultiLine",
+          "Always"
+        ]
       },
       {
         "key": "AfterEnum",
@@ -1200,6 +1251,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Leave",
     "description": "Break after a group of C++11 attributes before variable or function (including constructor/destructor) declaration/definition names or before control statements, i.e. `if`, `switch` (including `case` and `default` labels), `for`, and `while` statements.",
+    "choices": [
+      "Leave",
+      "Always",
+      "Never"
+    ],
     "since": "16",
     "deprecated": "true"
   },
@@ -1265,7 +1321,13 @@ export const formatOptions: FormatOption[] = [
     "defaultValue": "None",
     "description": "The function declaration return type breaking style to use.",
     "choices": [
-      "None"
+      "None",
+      "Automatic",
+      "ExceptShortType",
+      "All",
+      "TopLevel",
+      "AllDefinitions",
+      "TopLevelDefinitions"
     ],
     "since": "19",
     "deprecated": "true"
@@ -1286,6 +1348,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "None",
     "description": "The way to wrap binary operators.",
+    "choices": [
+      "None",
+      "NonAssignment",
+      "All"
+    ],
     "since": "3.6"
   },
   {
@@ -1296,7 +1363,15 @@ export const formatOptions: FormatOption[] = [
     "defaultValue": "Attach",
     "description": "The brace breaking style to use.",
     "choices": [
-      "Attach"
+      "Attach",
+      "Linux",
+      "Mozilla",
+      "Stroustrup",
+      "Allman",
+      "Whitesmiths",
+      "GNU",
+      "WebKit",
+      "Custom"
     ],
     "since": "3.7"
   },
@@ -1353,8 +1428,9 @@ export const formatOptions: FormatOption[] = [
     "defaultValue": "Always",
     "description": "The concept declaration style to use.",
     "choices": [
-      "Always",
-      "Never"
+      "Never",
+      "Allowed",
+      "Always"
     ],
     "since": "12"
   },
@@ -1365,6 +1441,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "OnlyMultiline",
     "description": "The inline ASM colon style to use.",
+    "choices": [
+      "Never",
+      "OnlyMultiline",
+      "Always"
+    ],
     "since": "16"
   },
   {
@@ -1392,6 +1473,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Never",
     "description": "The break binary operations style to use.",
+    "choices": [
+      "Never",
+      "OnePerLine",
+      "RespectPrecedence"
+    ],
     "since": "20"
   },
   {
@@ -1401,6 +1487,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "BeforeColon",
     "description": "The break constructor initializers style to use.",
+    "choices": [
+      "BeforeColon",
+      "BeforeComma",
+      "AfterColon"
+    ],
     "since": "5"
   },
   {
@@ -1437,6 +1528,12 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "MultiLine",
     "description": "The template declaration breaking style to use.",
+    "choices": [
+      "Leave",
+      "No",
+      "MultiLine",
+      "Yes"
+    ],
     "since": "19"
   },
   {
@@ -1507,6 +1604,7 @@ export const formatOptions: FormatOption[] = [
     "description": "The style to handle braced lists.",
     "choices": [
       "AlignFirstComment",
+      "FunctionCall",
       "Block"
     ],
     "since": "3.4"
@@ -1548,7 +1646,9 @@ export const formatOptions: FormatOption[] = [
     "defaultValue": "Never",
     "description": "Defines when to put an empty line after access modifiers. `EmptyLineBeforeAccessModifier` configuration handles the number of empty lines between two access modifiers.",
     "choices": [
-      "Never"
+      "Never",
+      "Leave",
+      "Always"
     ],
     "since": "13"
   },
@@ -1561,7 +1661,9 @@ export const formatOptions: FormatOption[] = [
     "description": "Defines in which cases to put empty line before access modifiers.",
     "choices": [
       "LogicalBlock",
-      "Never"
+      "Never",
+      "Leave",
+      "Always"
     ],
     "since": "12"
   },
@@ -1572,6 +1674,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Leave",
     "description": "Insert a comma (if missing) or remove the comma at the end of an `enum` enumerator list.",
+    "choices": [
+      "Leave",
+      "Insert",
+      "Remove"
+    ],
     "since": "21"
   },
   {
@@ -1623,6 +1730,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Preserve",
     "description": "Dependent on the value, multiple `#include` blocks can be sorted as one and divided based on category.",
+    "choices": [
+      "Preserve",
+      "Merge",
+      "Regroup"
+    ],
     "since": "6"
   },
   {
@@ -1714,6 +1826,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "AfterExternBlock",
     "description": "IndentExternBlockStyle is the type of indenting of extern blocks.",
+    "choices": [
+      "AfterExternBlock",
+      "NoIndent",
+      "Indent"
+    ],
     "since": "11"
   },
   {
@@ -1732,6 +1849,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "None",
     "description": "The preprocessor directive indenting style to use.",
+    "choices": [
+      "None",
+      "AfterHash",
+      "BeforeHash"
+    ],
     "since": "6"
   },
   {
@@ -1919,6 +2041,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Leave",
     "description": "The JavaScriptQuoteStyle to use for JavaScript strings.",
+    "choices": [
+      "Leave",
+      "Single",
+      "Double"
+    ],
     "since": "3.9"
   },
   {
@@ -2004,6 +2131,10 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Signature",
     "description": "The indentation style of lambda bodies. `Signature` (the default) causes the lambda body to be indented one additional level relative to the indentation level of the signature. `OuterScope` forces the lambda body to be indented one additional level relative to the parent scope containing the lambda signature.",
+    "choices": [
+      "Signature",
+      "OuterScope"
+    ],
     "since": "13"
   },
   {
@@ -2090,6 +2221,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "None",
     "description": "The indentation used for namespaces.",
+    "choices": [
+      "None",
+      "Inner",
+      "All"
+    ],
     "since": "3.7"
   },
   {
@@ -2120,28 +2256,48 @@ export const formatOptions: FormatOption[] = [
         "label": "Exponent Letter",
         "kind": "text",
         "defaultValue": "Leave",
-        "description": "ExponentLetter setting for NumericLiteralCase."
+        "description": "ExponentLetter setting for NumericLiteralCase.",
+        "choices": [
+          "Leave",
+          "Upper",
+          "Lower"
+        ]
       },
       {
         "key": "HexDigit",
         "label": "Hex Digit",
         "kind": "text",
         "defaultValue": "Leave",
-        "description": "HexDigit setting for NumericLiteralCase."
+        "description": "HexDigit setting for NumericLiteralCase.",
+        "choices": [
+          "Leave",
+          "Upper",
+          "Lower"
+        ]
       },
       {
         "key": "Prefix",
         "label": "Prefix",
         "kind": "text",
         "defaultValue": "Leave",
-        "description": "Prefix setting for NumericLiteralCase."
+        "description": "Prefix setting for NumericLiteralCase.",
+        "choices": [
+          "Leave",
+          "Upper",
+          "Lower"
+        ]
       },
       {
         "key": "Suffix",
         "label": "Suffix",
         "kind": "text",
         "defaultValue": "Leave",
-        "description": "Suffix setting for NumericLiteralCase."
+        "description": "Suffix setting for NumericLiteralCase.",
+        "choices": [
+          "Leave",
+          "Upper",
+          "Lower"
+        ]
       }
     ],
     "since": "22"
@@ -2257,6 +2413,13 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "BinPack",
     "description": "The pack constructor initializers style to use.",
+    "choices": [
+      "Never",
+      "BinPack",
+      "CurrentLine",
+      "NextLine",
+      "NextLineOnly"
+    ],
     "since": "14"
   },
   {
@@ -2400,6 +2563,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Right",
     "description": "Pointer and reference alignment style.",
+    "choices": [
+      "Left",
+      "Right",
+      "Middle"
+    ],
     "since": "3.7"
   },
   {
@@ -2409,6 +2577,12 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Leave",
     "description": "Different ways to arrange specifiers and qualifiers (e.g. const/volatile).",
+    "choices": [
+      "Leave",
+      "Left",
+      "Right",
+      "Custom"
+    ],
     "since": "14"
   },
   {
@@ -2439,7 +2613,10 @@ export const formatOptions: FormatOption[] = [
     "defaultValue": "Pointer",
     "description": "Reference alignment style (overrides `PointerAlignment` for references).",
     "choices": [
-      "Pointer"
+      "Pointer",
+      "Left",
+      "Right",
+      "Middle"
     ],
     "since": "13"
   },
@@ -2450,6 +2627,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Always",
     "description": "Comment reformatting style.",
+    "choices": [
+      "Never",
+      "IndentOnly",
+      "Always"
+    ],
     "since": "3.8"
   },
   {
@@ -2477,6 +2659,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Leave",
     "description": "Remove redundant parentheses.",
+    "choices": [
+      "Leave",
+      "MultipleParentheses",
+      "ReturnStatement"
+    ],
     "since": "17"
   },
   {
@@ -2495,6 +2682,13 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "OwnLine",
     "description": "The position of the `requires` clause.",
+    "choices": [
+      "OwnLine",
+      "OwnLineWithBrace",
+      "WithPreceding",
+      "WithFollowing",
+      "SingleLine"
+    ],
     "since": "15"
   },
   {
@@ -2504,6 +2698,10 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "OuterScope",
     "description": "The indentation used for requires expression bodies.",
+    "choices": [
+      "OuterScope",
+      "Keyword"
+    ],
     "since": "16"
   },
   {
@@ -2583,6 +2781,10 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Before",
     "description": "When sorting Java imports, by default static imports are placed before non-static imports. If `JavaStaticImportAfterImport` is `After`, static imports are placed after non-static imports.",
+    "choices": [
+      "Before",
+      "After"
+    ],
     "since": "12"
   },
   {
@@ -2592,6 +2794,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "LexicographicNumeric",
     "description": "Controls if and how clang-format will sort using declarations.",
+    "choices": [
+      "Never",
+      "Lexicographic",
+      "LexicographicNumeric"
+    ],
     "since": "5"
   },
   {
@@ -2637,6 +2844,12 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Default",
     "description": "Defines in which cases to put a space before or after pointer qualifiers",
+    "choices": [
+      "Default",
+      "Before",
+      "After",
+      "Both"
+    ],
     "since": "12"
   },
   {
@@ -2712,7 +2925,11 @@ export const formatOptions: FormatOption[] = [
     "description": "Defines in which cases to put a space before opening parentheses.",
     "choices": [
       "Never",
-      "ControlStatements"
+      "ControlStatements",
+      "ControlStatementsExceptControlMacros",
+      "NonEmptyParentheses",
+      "Always",
+      "Custom"
     ],
     "since": "3.5",
     "deprecated": "true"
@@ -2853,6 +3070,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "Never",
     "description": "Specifies when to insert a space in empty braces.",
+    "choices": [
+      "Never",
+      "Block",
+      "Always"
+    ],
     "since": "22"
   },
   {
@@ -2884,7 +3106,9 @@ export const formatOptions: FormatOption[] = [
     "defaultValue": "Never",
     "description": "The SpacesInAnglesStyle to use for template argument lists.",
     "choices": [
-      "Never"
+      "Never",
+      "Always",
+      "Leave"
     ],
     "since": "3.4"
   },
@@ -2955,7 +3179,8 @@ export const formatOptions: FormatOption[] = [
     "defaultValue": "Never",
     "description": "Defines in which cases spaces will be inserted after `(` and before `)`.",
     "choices": [
-      "Never"
+      "Never",
+      "Custom"
     ],
     "since": "17"
   },
@@ -3040,6 +3265,10 @@ export const formatOptions: FormatOption[] = [
     "description": "Parse and format C++ constructs compatible with this standard.",
     "choices": [
       "Cpp03",
+      "Cpp11",
+      "Cpp14",
+      "Cpp17",
+      "Cpp20",
       "Latest",
       "Auto"
     ],
@@ -3086,6 +3315,11 @@ export const formatOptions: FormatOption[] = [
     "kind": "text",
     "defaultValue": "DontBreak",
     "description": "The styles of the line break inside the DAGArg in TableGen.",
+    "choices": [
+      "DontBreak",
+      "BreakElements",
+      "BreakAll"
+    ],
     "since": "19"
   },
   {
@@ -3198,6 +3432,7 @@ export const formatOptions: FormatOption[] = [
     "description": "Wrap namespace body with empty lines.",
     "choices": [
       "Leave",
+      "Always",
       "Never"
     ],
     "since": "20"
