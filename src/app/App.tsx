@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CodePreview } from "../components/CodePreview";
 import { OptionPanel } from "../components/OptionPanel";
 import { YamlPreview } from "../components/YamlPreview";
-import { createDefaultConfig, FormatConfig, OptionValue } from "../data/options";
+import { createDefaultConfig, FormatConfig, isClangFormatLanguage, OptionValue } from "../data/options";
 import { DisplayLanguage, languageLabels, uiText } from "../i18n";
 import { downloadTextFile } from "../lib/download";
 import { FormatterEngine } from "../lib/formatter";
@@ -28,11 +28,15 @@ export const App = () => {
   const [yamlCollapsed, setYamlCollapsed] = useState(false);
   const [copied, setCopied] = useState(false);
   const text = uiText[language];
+  const targetLanguage = isClangFormatLanguage(config.Language) ? config.Language : "Cpp";
 
-  const yaml = useMemo(() => buildClangFormatYaml(config, yamlMode), [config, yamlMode]);
+  const yaml = useMemo(
+    () => buildClangFormatYaml(config, yamlMode, { language: targetLanguage }),
+    [config, targetLanguage, yamlMode],
+  );
   const formatterYaml = useMemo(
-    () => buildClangFormatYaml(config, "full", { includeUnsupported: false }),
-    [config],
+    () => buildClangFormatYaml(config, "full", { includeUnsupported: false, language: targetLanguage }),
+    [config, targetLanguage],
   );
   const previewGridClass = [
     "preview-grid",

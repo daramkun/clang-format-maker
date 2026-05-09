@@ -1,7 +1,9 @@
 import {
+  ClangFormatLanguage,
   createDefaultConfig,
   FormatConfig,
   formatOptions,
+  isOptionVisibleForLanguage,
   OptionValue,
   ScalarOptionValue,
 } from "../data/options";
@@ -10,6 +12,7 @@ export type YamlOutputMode = "full" | "compact";
 
 interface BuildYamlOptions {
   includeUnsupported?: boolean;
+  language?: ClangFormatLanguage;
 }
 
 const quoteIfNeeded = (value: string): string => {
@@ -131,7 +134,11 @@ export const buildClangFormatYaml = (
   const defaults = createDefaultConfig();
   const supportedKeys = new Set(
     formatOptions
-      .filter((option) => options.includeUnsupported !== false || option.supportedByFormatter !== false)
+      .filter(
+        (option) =>
+          (options.includeUnsupported !== false || option.supportedByFormatter !== false) &&
+          (!options.language || isOptionVisibleForLanguage(option, options.language)),
+      )
       .map((option) => option.key),
   );
   const entries = Object.entries(config).filter(

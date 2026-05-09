@@ -28,6 +28,18 @@ export type OptionCategory =
   | "literals"
   | "advanced";
 
+export type ClangFormatLanguage =
+  | "Cpp"
+  | "CSharp"
+  | "Java"
+  | "JavaScript"
+  | "Json"
+  | "ObjC"
+  | "Proto"
+  | "TableGen"
+  | "TextProto"
+  | "Verilog";
+
 export interface FormatOption {
   key: string;
   label: string;
@@ -43,6 +55,7 @@ export interface FormatOption {
   since?: string;
   deprecated?: string;
   supportedByFormatter?: boolean;
+  languages?: ClangFormatLanguage[];
 }
 
 export type FormatConfig = Record<string, OptionValue>;
@@ -3190,6 +3203,53 @@ export const formatOptions: FormatOption[] = [
     "since": "20"
   }
 ];
+
+const categoryLanguages: Partial<Record<OptionCategory, ClangFormatLanguage[]>> = {
+  includes: ["Cpp", "ObjC"],
+  macros: ["Cpp", "ObjC"],
+  languageCpp: ["Cpp"],
+  languageObjC: ["ObjC"],
+  languageJavaScript: ["JavaScript"],
+  languageJava: ["Java"],
+  languageTableGen: ["TableGen"],
+  languageVerilog: ["Verilog"],
+};
+
+const optionLanguages: Record<string, ClangFormatLanguage[]> = {
+  BreakAfterJavaFieldAnnotations: ["Java"],
+  BreakArrays: ["Json"],
+  Cpp11BracedListStyle: ["Cpp", "ObjC"],
+  InsertBraces: ["Cpp"],
+  InsertTrailingCommas: ["JavaScript"],
+  IntegerLiteralSeparator: ["Cpp", "CSharp", "Java", "JavaScript"],
+  ObjCBlockIndentWidth: ["ObjC"],
+  RemoveBracesLLVM: ["Cpp"],
+  SortJavaStaticImport: ["Java"],
+  SpaceBeforeCpp11BracedList: ["Cpp", "ObjC"],
+  SpaceBeforeJsonColon: ["Json"],
+  SpacesInContainerLiterals: ["ObjC", "JavaScript"],
+  Standard: ["Cpp"],
+};
+
+export const isClangFormatLanguage = (value: OptionValue): value is ClangFormatLanguage =>
+  typeof value === "string" &&
+  ["Cpp", "CSharp", "Java", "JavaScript", "Json", "ObjC", "Proto", "TableGen", "TextProto", "Verilog"].includes(
+    value,
+  );
+
+export const getOptionLanguages = (option: FormatOption): ClangFormatLanguage[] | undefined =>
+  option.languages ?? optionLanguages[option.key] ?? categoryLanguages[option.category];
+
+export const isOptionVisibleForLanguage = (
+  option: FormatOption,
+  language: ClangFormatLanguage,
+): boolean => {
+  const languages = getOptionLanguages(option);
+  return !languages || languages.includes(language);
+};
+
+export const getFormatOptionsForLanguage = (language: ClangFormatLanguage): FormatOption[] =>
+  formatOptions.filter((option) => isOptionVisibleForLanguage(option, language));
 
 export const createDefaultConfig = (): FormatConfig =>
   Object.fromEntries(formatOptions.map((option) => [option.key, option.defaultValue]));
