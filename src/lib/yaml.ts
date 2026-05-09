@@ -1,6 +1,16 @@
-import { createDefaultConfig, FormatConfig, OptionValue, ScalarOptionValue } from "../data/options";
+import {
+  createDefaultConfig,
+  FormatConfig,
+  formatOptions,
+  OptionValue,
+  ScalarOptionValue,
+} from "../data/options";
 
 export type YamlOutputMode = "full" | "compact";
+
+interface BuildYamlOptions {
+  includeUnsupported?: boolean;
+}
 
 const quoteIfNeeded = (value: string): string => {
   if (/^[A-Za-z0-9_./+-]+$/.test(value)) {
@@ -116,10 +126,17 @@ const formatYamlNestedValue = (value: OptionValue, indent: number): string[] => 
 export const buildClangFormatYaml = (
   config: FormatConfig,
   mode: YamlOutputMode = "full",
+  options: BuildYamlOptions = {},
 ): string => {
   const defaults = createDefaultConfig();
+  const supportedKeys = new Set(
+    formatOptions
+      .filter((option) => options.includeUnsupported !== false || option.supportedByFormatter !== false)
+      .map((option) => option.key),
+  );
   const entries = Object.entries(config).filter(
     ([key, value]) =>
+      supportedKeys.has(key) &&
       !isEmptyValue(value) && (mode === "full" || !valuesEqual(value, defaults[key])),
   );
 

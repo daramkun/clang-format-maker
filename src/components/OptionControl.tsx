@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { FormatOption, OptionObjectValue, OptionValue } from "../data/options";
 
 interface OptionControlProps {
@@ -8,9 +9,29 @@ interface OptionControlProps {
 
 export const OptionControl = ({ option, value, onChange }: OptionControlProps) => {
   const id = `option-${option.key}`;
+  const [listText, setListText] = useState("");
+
+  useEffect(() => {
+    if (option.kind === "list") {
+      setListText(JSON.stringify(value, null, 2));
+    }
+  }, [option.kind, value]);
 
   const updateNumber = (rawValue: string) => {
     onChange(option.key, Number(rawValue));
+  };
+
+  const updateList = (rawValue: string) => {
+    setListText(rawValue);
+
+    try {
+      const parsed = JSON.parse(rawValue);
+      if (Array.isArray(parsed)) {
+        onChange(option.key, parsed);
+      }
+    } catch {
+      // Keep the draft text visible until it becomes valid JSON.
+    }
   };
 
   const updateNested = (fieldKey: string, fieldValue: OptionValue) => {
@@ -67,6 +88,15 @@ export const OptionControl = ({ option, value, onChange }: OptionControlProps) =
         />
       )}
 
+      {option.kind === "text" && (
+        <input
+          id={id}
+          type="text"
+          value={typeof value === "string" ? value : String(value)}
+          onChange={(event) => onChange(option.key, event.target.value)}
+        />
+      )}
+
       {option.kind === "nested" && (
         <div className="nested-options">
           {option.fields?.map((field) => {
@@ -88,7 +118,13 @@ export const OptionControl = ({ option, value, onChange }: OptionControlProps) =
       )}
 
       {option.kind === "list" && (
-        <span className="list-summary">{Array.isArray(value) ? value.length : 0} entries</span>
+        <textarea
+          id={id}
+          className="list-editor"
+          value={listText}
+          spellCheck={false}
+          onChange={(event) => updateList(event.target.value)}
+        />
       )}
 
       <span className="option-description">{option.description}</span>

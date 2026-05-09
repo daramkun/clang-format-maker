@@ -2,12 +2,10 @@ import {
   categoryLabels,
   FormatConfig,
   formatOptions,
-  OptionCategory,
+  optionCategories,
   OptionValue,
 } from "../data/options";
 import { OptionControl } from "./OptionControl";
-
-const categories: OptionCategory[] = ["base", "indent", "line", "braces", "spacing", "includes"];
 
 interface OptionPanelProps {
   config: FormatConfig;
@@ -22,7 +20,7 @@ export const OptionPanel = ({ config, onChange }: OptionPanelProps) => (
     </div>
 
     <div className="option-groups">
-      {categories.map((category) => {
+      {optionCategories.map((category) => {
         const options = formatOptions.filter((option) => option.category === category);
 
         return (

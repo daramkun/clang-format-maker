@@ -19,7 +19,10 @@ export const App = () => {
   const [copied, setCopied] = useState(false);
 
   const yaml = useMemo(() => buildClangFormatYaml(config, yamlMode), [config, yamlMode]);
-  const formatterYaml = useMemo(() => buildClangFormatYaml(config, "full"), [config]);
+  const formatterYaml = useMemo(
+    () => buildClangFormatYaml(config, "full", { includeUnsupported: false }),
+    [config],
+  );
   const sampleCode = getRawSampleCode();
 
   useEffect(() => {
