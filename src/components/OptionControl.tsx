@@ -130,22 +130,28 @@ export const OptionControl = ({ option, value, language, onChange, docsKey = opt
         />
       )}
 
-      {option.kind === "text" && (
+      {option.kind === "text" && option.choices?.length && (
+        <select
+          id={id}
+          value={typeof value === "string" ? value : String(value)}
+          onChange={(event) => onChange(option.key, event.target.value)}
+        >
+          {option.choices.map((choice) => (
+            <option key={choice} value={choice}>
+              {choice}
+            </option>
+          ))}
+        </select>
+      )}
+
+      {option.kind === "text" && !option.choices?.length && (
         <>
           <input
             id={id}
             type="text"
-            list={option.choices?.length ? choiceListId : undefined}
             value={typeof value === "string" ? value : String(value)}
             onChange={(event) => onChange(option.key, event.target.value)}
           />
-          {option.choices?.length ? (
-            <datalist id={choiceListId}>
-              {option.choices.map((choice) => (
-                <option key={choice} value={choice} />
-              ))}
-            </datalist>
-          ) : null}
         </>
       )}
 

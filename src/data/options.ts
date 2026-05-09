@@ -29,6 +29,8 @@ export type OptionCategory =
   | "advanced";
 
 export type ClangFormatLanguage =
+  | "None"
+  | "C"
   | "Cpp"
   | "CSharp"
   | "Java"
@@ -135,6 +137,8 @@ export const formatOptions: FormatOption[] = [
     "defaultValue": "Cpp",
     "description": "The language that this format style targets.",
     "choices": [
+      "None",
+      "C",
       "Cpp",
       "CSharp",
       "Java",
@@ -955,7 +959,9 @@ export const formatOptions: FormatOption[] = [
     "choices": [
       "",
       "Never",
-      "EmptyAndAttached"
+      "EmptyAndAttached",
+      "Empty",
+      "Always"
     ],
     "since": "23",
     "supportedByFormatter": false
@@ -1044,7 +1050,10 @@ export const formatOptions: FormatOption[] = [
     "defaultValue": "BinPack",
     "description": "This option is deprecated . See `BinPack` of `PackParameters`.",
     "choices": [
-      "BinPack"
+      "BinPack",
+      "OnePerLine",
+      "AlwaysOnePerLine",
+      "UseBreakAfter"
     ],
     "since": "3.7",
     "deprecated": "true"
@@ -1254,6 +1263,7 @@ export const formatOptions: FormatOption[] = [
     "choices": [
       "Leave",
       "Always",
+      "LeaveAll",
       "Never"
     ],
     "since": "16",
@@ -1490,7 +1500,8 @@ export const formatOptions: FormatOption[] = [
     "choices": [
       "BeforeColon",
       "BeforeComma",
-      "AfterColon"
+      "AfterColon",
+      "AfterComma"
     ],
     "since": "5"
   },
@@ -1852,7 +1863,8 @@ export const formatOptions: FormatOption[] = [
     "choices": [
       "None",
       "AfterHash",
-      "BeforeHash"
+      "BeforeHash",
+      "Leave"
     ],
     "since": "6"
   },
@@ -2396,12 +2408,33 @@ export const formatOptions: FormatOption[] = [
     "key": "PackArguments",
     "label": "Pack Arguments",
     "category": "advanced",
-    "kind": "select",
-    "defaultValue": "",
+    "kind": "nested",
+    "defaultValue": {
+      "BinPack": "BinPack",
+      "BreakAfter": 0
+    },
     "description": "Options related to packing arguments of function calls.",
-    "choices": [
-      "",
-      "BinPack"
+    "fields": [
+      {
+        "key": "BinPack",
+        "label": "Bin Pack",
+        "kind": "text",
+        "defaultValue": "BinPack",
+        "description": "The bin pack arguments style to use.",
+        "choices": [
+          "BinPack",
+          "OnePerLine",
+          "UseBreakAfter"
+        ]
+      },
+      {
+        "key": "BreakAfter",
+        "label": "Break After",
+        "kind": "number",
+        "defaultValue": 0,
+        "description": "Argument count after which each argument is formatted on its own line when BinPack is UseBreakAfter.",
+        "step": 1
+      }
     ],
     "since": "23",
     "supportedByFormatter": false
@@ -2426,12 +2459,34 @@ export const formatOptions: FormatOption[] = [
     "key": "PackParameters",
     "label": "Pack Parameters",
     "category": "advanced",
-    "kind": "select",
-    "defaultValue": "",
+    "kind": "nested",
+    "defaultValue": {
+      "BinPack": "BinPack",
+      "BreakAfter": 0
+    },
     "description": "Options related to packing parameters of function declarations and definitions.",
-    "choices": [
-      "",
-      "BinPack"
+    "fields": [
+      {
+        "key": "BinPack",
+        "label": "Bin Pack",
+        "kind": "text",
+        "defaultValue": "BinPack",
+        "description": "The bin pack parameters style to use.",
+        "choices": [
+          "BinPack",
+          "OnePerLine",
+          "AlwaysOnePerLine",
+          "UseBreakAfter"
+        ]
+      },
+      {
+        "key": "BreakAfter",
+        "label": "Break After",
+        "kind": "number",
+        "defaultValue": 0,
+        "description": "Parameter count after which each parameter is formatted on its own line when BinPack is UseBreakAfter.",
+        "step": 1
+      }
     ],
     "since": "23",
     "supportedByFormatter": false
@@ -3264,11 +3319,13 @@ export const formatOptions: FormatOption[] = [
     "defaultValue": "Latest",
     "description": "Parse and format C++ constructs compatible with this standard.",
     "choices": [
-      "Cpp03",
-      "Cpp11",
-      "Cpp14",
-      "Cpp17",
-      "Cpp20",
+      "c++03",
+      "c++11",
+      "c++14",
+      "c++17",
+      "c++20",
+      "c++23",
+      "c++26",
       "Latest",
       "Auto"
     ],
@@ -3440,9 +3497,9 @@ export const formatOptions: FormatOption[] = [
 ];
 
 const categoryLanguages: Partial<Record<OptionCategory, ClangFormatLanguage[]>> = {
-  includes: ["Cpp", "ObjC"],
-  macros: ["Cpp", "ObjC"],
-  languageCpp: ["Cpp"],
+  includes: ["C", "Cpp", "ObjC"],
+  macros: ["C", "Cpp", "ObjC"],
+  languageCpp: ["C", "Cpp"],
   languageObjC: ["ObjC"],
   languageJavaScript: ["JavaScript"],
   languageJava: ["Java"],
@@ -3468,7 +3525,7 @@ const optionLanguages: Record<string, ClangFormatLanguage[]> = {
 
 export const isClangFormatLanguage = (value: OptionValue): value is ClangFormatLanguage =>
   typeof value === "string" &&
-  ["Cpp", "CSharp", "Java", "JavaScript", "Json", "ObjC", "Proto", "TableGen", "TextProto", "Verilog"].includes(
+  ["None", "C", "Cpp", "CSharp", "Java", "JavaScript", "Json", "ObjC", "Proto", "TableGen", "TextProto", "Verilog"].includes(
     value,
   );
 
