@@ -3244,6 +3244,10 @@ export const isOptionVisibleForLanguage = (
   option: FormatOption,
   language: ClangFormatLanguage,
 ): boolean => {
+  if (option.deprecated) {
+    return false;
+  }
+
   const languages = getOptionLanguages(option);
   return !languages || languages.includes(language);
 };
