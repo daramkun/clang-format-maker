@@ -1,19 +1,27 @@
 import { useEffect, useState } from "react";
+import { ExternalLink } from "lucide-react";
 import { FormatOption, OptionObjectValue, OptionValue } from "../data/options";
 import { DisplayLanguage, getOptionDisplay, uiText } from "../i18n";
+
+const CLANG_FORMAT_OPTIONS_URL = "https://clang.llvm.org/docs/ClangFormatStyleOptions.html";
+
+const getOptionDocsUrl = (optionKey: string) =>
+  `${CLANG_FORMAT_OPTIONS_URL}#${optionKey.toLowerCase()}`;
 
 interface OptionControlProps {
   option: FormatOption;
   value: OptionValue;
   language: DisplayLanguage;
   onChange: (key: string, value: OptionValue) => void;
+  docsKey?: string;
 }
 
-export const OptionControl = ({ option, value, language, onChange }: OptionControlProps) => {
+export const OptionControl = ({ option, value, language, onChange, docsKey = option.key }: OptionControlProps) => {
   const id = `option-${option.key}`;
   const [listText, setListText] = useState("");
   const display = getOptionDisplay(option, language);
   const text = uiText[language];
+  const docsLabel = text.openOptionDocs(docsKey);
 
   useEffect(() => {
     if (option.kind === "list") {
@@ -53,7 +61,19 @@ export const OptionControl = ({ option, value, language, onChange }: OptionContr
   return (
     <div className="option-control">
       <span className="option-label">
-        <label htmlFor={id}>{display.label}</label>
+        <span className="option-label-row">
+          <label htmlFor={id}>{display.label}</label>
+          <a
+            className="option-doc-link"
+            href={getOptionDocsUrl(docsKey)}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={docsLabel}
+            title={docsLabel}
+          >
+            <ExternalLink size={14} aria-hidden="true" />
+          </a>
+        </span>
         <small>{option.key}</small>
       </span>
 
@@ -116,6 +136,7 @@ export const OptionControl = ({ option, value, language, onChange }: OptionContr
                 value={nestedValue}
                 language={language}
                 onChange={(_, nextValue) => updateNested(field.key, nextValue)}
+                docsKey={option.key}
               />
             );
           })}

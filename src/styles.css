@@ -200,6 +200,42 @@ button {
   font-weight: 650;
 }
 
+.option-label-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.option-label-row label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.option-doc-link {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #667085;
+  text-decoration: none;
+}
+
+.option-doc-link:hover {
+  border-color: #cfd5df;
+  background: #f0f3f7;
+  color: #202124;
+}
+
+.option-doc-link:focus-visible {
+  outline: 2px solid #1167b1;
+  outline-offset: 2px;
+}
+
 .option-label small {
   color: #7a8797;
   font-size: 12px;

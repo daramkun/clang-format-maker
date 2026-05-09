@@ -25,6 +25,7 @@ export const uiText: Record<
     downloadYaml: string;
     collapsePanel: string;
     expandPanel: string;
+    openOptionDocs: (optionKey: string) => string;
     since: (version: string) => string;
     deprecated: (version: string) => string;
   }
@@ -45,6 +46,7 @@ export const uiText: Record<
     downloadYaml: "Download .clang-format",
     collapsePanel: "Collapse panel",
     expandPanel: "Expand panel",
+    openOptionDocs: (optionKey) => `Open ${optionKey} documentation`,
     since: (version) => `Since clang-format ${version}`,
     deprecated: (version) => `Deprecated in clang-format ${version}`,
   },
@@ -64,6 +66,7 @@ export const uiText: Record<
     downloadYaml: ".clang-format 다운로드",
     collapsePanel: "패널 접기",
     expandPanel: "패널 펼치기",
+    openOptionDocs: (optionKey) => `${optionKey} 문서 열기`,
     since: (version) => `clang-format ${version}부터`,
     deprecated: (version) => `clang-format ${version}에서 폐기됨`,
   },
