@@ -16,7 +16,10 @@ interface OptionPanelProps {
 
 export const OptionPanel = ({ config, language, onChange }: OptionPanelProps) => {
   const targetLanguage = isClangFormatLanguage(config.Language) ? config.Language : "Cpp";
-  const visibleOptions = getFormatOptionsForLanguage(targetLanguage);
+  const visibleOptions = getFormatOptionsForLanguage(targetLanguage).filter((option) => {
+    if (!option.dependsOn) return true;
+    return config[option.dependsOn.key] === option.dependsOn.value;
+  });
 
   return (
     <aside className="option-panel">

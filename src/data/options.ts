@@ -59,6 +59,7 @@ export interface FormatOption {
   deprecated?: string;
   supportedByFormatter?: boolean;
   languages?: ClangFormatLanguage[];
+  dependsOn?: { key: string; value: string };
 }
 
 export type FormatConfig = Record<string, OptionValue>;
@@ -1232,7 +1233,8 @@ export const formatOptions: FormatOption[] = [
         "description": "SplitEmptyNamespace setting for BraceWrapping."
       }
     ],
-    "since": "3.8"
+    "since": "3.8",
+    "dependsOn": { "key": "BreakBeforeBraces", "value": "Custom" }
   },
   {
     "key": "BracedInitializerIndentWidth",
@@ -2648,7 +2650,8 @@ export const formatOptions: FormatOption[] = [
     "defaultValue": [],
     "description": "The order in which the qualifiers appear. The order is an array that can contain any of the following:",
     "since": "14",
-    "supportedByFormatter": false
+    "supportedByFormatter": false,
+    "dependsOn": { "key": "QualifierAlignment", "value": "Custom" }
   },
   {
     "key": "RawStringFormats",
@@ -3087,7 +3090,8 @@ export const formatOptions: FormatOption[] = [
         "description": "BeforeNonEmptyParentheses setting for SpaceBeforeParensOptions."
       }
     ],
-    "since": "14"
+    "since": "14",
+    "dependsOn": { "key": "SpaceBeforeParens", "value": "Custom" }
   },
   {
     "key": "SpaceBeforeRangeBasedForLoopColon",
@@ -3289,7 +3293,8 @@ export const formatOptions: FormatOption[] = [
         "description": "Other setting for SpacesInParensOptions."
       }
     ],
-    "since": "17"
+    "since": "17",
+    "dependsOn": { "key": "SpacesInParens", "value": "Custom" }
   },
   {
     "key": "SpacesInParentheses",
