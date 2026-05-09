@@ -24,6 +24,8 @@ export const App = () => {
   const [previewCode, setPreviewCode] = useState(() => getRawSampleCode());
   const [previewEngine, setPreviewEngine] = useState<FormatterEngine>("lightweight-preview");
   const [previewError, setPreviewError] = useState<string | undefined>();
+  const [sampleCollapsed, setSampleCollapsed] = useState(false);
+  const [yamlCollapsed, setYamlCollapsed] = useState(false);
   const [copied, setCopied] = useState(false);
   const text = uiText[language];
 
@@ -32,6 +34,13 @@ export const App = () => {
     () => buildClangFormatYaml(config, "full", { includeUnsupported: false }),
     [config],
   );
+  const previewGridClass = [
+    "preview-grid",
+    sampleCollapsed ? "sample-collapsed" : "",
+    yamlCollapsed ? "yaml-collapsed" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -126,13 +135,17 @@ export const App = () => {
       <div className="workspace">
         <OptionPanel config={config} language={language} onChange={updateConfig} />
 
-        <section className="preview-grid">
+        <section className={previewGridClass}>
           <CodePreview
             title={text.sampleInput}
             code={sampleCode}
             editable
+            collapsed={sampleCollapsed}
+            collapseLabel={text.collapsePanel}
+            expandLabel={text.expandPanel}
             resetLabel={text.resetSample}
             onChange={setSampleCode}
+            onToggleCollapsed={() => setSampleCollapsed((current) => !current)}
             onReset={resetSampleCode}
           />
           <CodePreview
@@ -149,10 +162,12 @@ export const App = () => {
             mode={yamlMode}
             language={language}
             copied={copied}
+            collapsed={yamlCollapsed}
             onModeChange={(mode) => {
               setCopied(false);
               setYamlMode(mode);
             }}
+            onToggleCollapsed={() => setYamlCollapsed((current) => !current)}
             onCopy={copyYaml}
             onDownload={() => downloadTextFile(".clang-format", yaml)}
           />

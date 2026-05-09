@@ -1,10 +1,16 @@
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+
 interface CodePreviewProps {
   title: string;
   code: string;
   meta?: string;
   editable?: boolean;
+  collapsed?: boolean;
+  collapseLabel?: string;
+  expandLabel?: string;
   resetLabel?: string;
   onChange?: (code: string) => void;
+  onToggleCollapsed?: () => void;
   onReset?: () => void;
 }
 
@@ -208,23 +214,44 @@ export const CodePreview = ({
   code,
   meta,
   editable = false,
+  collapsed = false,
+  collapseLabel,
+  expandLabel,
   resetLabel,
   onChange,
+  onToggleCollapsed,
   onReset,
 }: CodePreviewProps) => (
-  <section className="preview-pane">
+  <section className={`preview-pane ${editable ? "sample-pane" : "formatted-pane"} ${collapsed ? "collapsed" : ""}`}>
     <div className="preview-header">
       <h2>{title}</h2>
       <div className="preview-actions">
         {meta && <span className="preview-meta">{meta}</span>}
-        {editable && onReset && resetLabel && (
+        {editable && !collapsed && onReset && resetLabel && (
           <button type="button" className="text-button" onClick={onReset}>
             {resetLabel}
           </button>
         )}
+        {onToggleCollapsed && (
+          <button
+            type="button"
+            className="icon-button"
+            onClick={onToggleCollapsed}
+            aria-label={collapsed ? expandLabel : collapseLabel}
+            title={collapsed ? expandLabel : collapseLabel}
+          >
+            {collapsed ? (
+              <ChevronRight size={17} />
+            ) : editable ? (
+              <ChevronLeft size={17} />
+            ) : (
+              <ChevronDown size={17} />
+            )}
+          </button>
+        )}
       </div>
     </div>
-    {editable ? (
+    {collapsed ? null : editable ? (
       <textarea
         className="code-editor"
         value={code}

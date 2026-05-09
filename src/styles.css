@@ -280,6 +280,9 @@ button {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: minmax(280px, 1fr) minmax(240px, 0.86fr);
+  grid-template-areas:
+    "sample formatted"
+    "yaml yaml";
   gap: 16px;
 }
 
@@ -294,8 +297,61 @@ button {
   background: #ffffff;
 }
 
+.preview-pane.collapsed {
+  min-height: 50px;
+  align-self: start;
+}
+
+.sample-pane {
+  grid-area: sample;
+}
+
+.formatted-pane {
+  grid-area: formatted;
+}
+
 .yaml-pane {
-  grid-column: 1 / -1;
+  grid-area: yaml;
+}
+
+.preview-grid.sample-collapsed {
+  grid-template-columns: 50px minmax(0, 1fr);
+  grid-template-rows: minmax(280px, 1fr) minmax(240px, 0.86fr);
+  grid-template-areas:
+    "sample formatted"
+    "yaml yaml";
+}
+
+.preview-grid.yaml-collapsed {
+  grid-template-rows: minmax(280px, 1fr) 50px;
+}
+
+.preview-grid.sample-collapsed.yaml-collapsed {
+  grid-template-columns: 50px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 50px;
+}
+
+.sample-pane.collapsed {
+  min-height: 0;
+  align-self: stretch;
+}
+
+.sample-pane.collapsed .preview-header {
+  width: 50px;
+  height: 100%;
+  padding: 14px 0;
+  align-items: center;
+  flex-direction: column;
+  border-right: 1px solid #eceff3;
+  border-bottom: 0;
+}
+
+.sample-pane.collapsed .preview-header h2 {
+  writing-mode: vertical-rl;
+}
+
+.sample-pane.collapsed .preview-actions {
+  flex-direction: column;
 }
 
 .preview-header {
@@ -309,6 +365,7 @@ button {
 }
 
 .button-row {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -455,10 +512,44 @@ code {
   .preview-grid {
     grid-template-columns: 1fr;
     grid-template-rows: repeat(3, minmax(260px, auto));
+    grid-template-areas:
+      "sample"
+      "formatted"
+      "yaml";
   }
 
-  .yaml-pane {
-    grid-column: auto;
+  .preview-grid.sample-collapsed,
+  .preview-grid.yaml-collapsed,
+  .preview-grid.sample-collapsed.yaml-collapsed {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, auto);
+    grid-template-areas:
+      "sample"
+      "formatted"
+      "yaml";
+  }
+
+  .preview-pane.collapsed {
+    align-self: stretch;
+  }
+
+  .sample-pane.collapsed .preview-header {
+    width: auto;
+    height: 50px;
+    padding: 0 14px;
+    align-items: center;
+    flex-direction: row;
+    border-right: 0;
+    border-bottom: 1px solid #eceff3;
+  }
+
+  .sample-pane.collapsed .preview-header h2 {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .sample-pane.collapsed .preview-actions {
+    flex-direction: row;
   }
 }
 

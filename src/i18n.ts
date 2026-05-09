@@ -23,6 +23,8 @@ export const uiText: Record<
     full: string;
     copyYaml: string;
     downloadYaml: string;
+    collapsePanel: string;
+    expandPanel: string;
     since: (version: string) => string;
     deprecated: (version: string) => string;
   }
@@ -41,6 +43,8 @@ export const uiText: Record<
     full: "Full",
     copyYaml: "Copy YAML",
     downloadYaml: "Download .clang-format",
+    collapsePanel: "Collapse panel",
+    expandPanel: "Expand panel",
     since: (version) => `Since clang-format ${version}`,
     deprecated: (version) => `Deprecated in clang-format ${version}`,
   },
@@ -58,6 +62,8 @@ export const uiText: Record<
     full: "전체",
     copyYaml: "YAML 복사",
     downloadYaml: ".clang-format 다운로드",
+    collapsePanel: "패널 접기",
+    expandPanel: "패널 펼치기",
     since: (version) => `clang-format ${version}부터`,
     deprecated: (version) => `clang-format ${version}에서 폐기됨`,
   },
